@@ -6,6 +6,7 @@
 <title>{{title}}</title>
 <meta name="description" content="{{desc}}">
 <meta name="theme-color" content="#0a0c0b">
+{{gsc}}
 <link rel="canonical" href="{{url}}">
 {{alternates}}
 <meta property="og:type" content="website">
@@ -392,14 +393,14 @@ footer span{direction:ltr;unicode-bidi:isolate}
       </form>
       <div class="side">
         <span data-i18n="call"></span>
-        <a class="phone" href="tel:{{tel}}">{{phone}}</a>
+        <a class="phone" href="tel:{{tel}}" onclick="window.xcTrack&&xcTrack({ga:'contact_call',fb:'Contact'})">{{phone}}</a>
         <p data-i18n="area"></p>
       </div>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 ExitCube</span><nav class="flinks"><a href="{{home}}privacy/" data-i18n="ft_privacy"></a><a href="{{home}}accessibility/" data-i18n="ft_access"></a></nav></div></footer>
+<footer><div class="wrap"><span>© 2026 ExitCube</span><nav class="flinks"><a href="{{home}}privacy/" data-i18n="ft_privacy"></a><a href="{{home}}accessibility/" data-i18n="ft_access"></a>{{ck_link}}</nav></div></footer>
 
 <script>
 const L={{L}};
@@ -450,6 +451,7 @@ $("#send").addEventListener("click",e=>{
   if(digits.length<9||digits.length>15){e.preventDefault();$("#f-phone").classList.add("bad");$("#f-phone").focus();status(L.err_phone,"err");return;}
   if(!dateOk()){e.preventDefault();$("#f-date").focus();status(L.err_date,"err");return;}
   if(!$("#f-ok").checked){e.preventDefault();$("#f-ok").focus();status(L.err_consent,"err");return;}
+  if(window.xcTrack)xcTrack({ga:"generate_lead",fb:"Lead",p:{mission:$("#f-msn").value,delivery:$("#f-dlv").value}});
   const body=JSON.stringify({name:$("#f-name").value,phone,city:$("#f-city").value,kids:$("#f-kids").value,age:$("#f-age").value,mission:$("#f-msn").value,date:$("#f-date").value,delivery:$("#f-dlv").value,lang:document.documentElement.lang,consent:true,website:$("#f-web").value});
   fetch("/api/lead",{method:"POST",headers:{"content-type":"application/json"},body,keepalive:true})
     .then(r=>r.ok?status(L.saved,"ok"):status(L.save_fail,"err"))
@@ -477,5 +479,6 @@ if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduc
   new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(seen&&(v.paused||v.ended))run();},{threshold:.5}).observe(v);
 })();
 </script>
+{{track}}
 </body>
 </html>

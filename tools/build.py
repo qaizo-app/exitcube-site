@@ -26,6 +26,10 @@ T = json.loads((ROOT / "src/strings.json").read_text(encoding="utf8"))
 SITE = json.loads((ROOT / "src/site.json").read_text(encoding="utf8"))
 PAGE = (ROOT / "src/page.html").read_text(encoding="utf8")
 TREX = (ROOT / "src/trex.html").read_text(encoding="utf8")
+TRACK = (ROOT / "src/track.html").read_text(encoding="utf8")
+# Google Analytics 4 / Meta Pixel: off while both IDs in site.json are empty.
+TRK = {"ga": SITE.get("ga4_id", "").strip(), "px": SITE.get("meta_pixel_id", "").strip()}
+TRACKING = bool(TRK["ga"] or TRK["px"])
 # The mission page reuses the landing's styles, so both always look alike.
 CSS = re.search(r"<style>\n(.*?)</style>", PAGE, re.S).group(1)
 _y, _m, _d = SITE["booking_from"].split("-")
@@ -46,7 +50,7 @@ LEGAL = {
             ("מי אנחנו", "ExitCube מפעילה חדרי בריחה ניידים לימי הולדת, מאשדוד. לכל שאלה בנושא פרטיות אפשר לפנות אלינו בטלפון או בוואטסאפ: {phone}."),
             ("איזה מידע נאסף", "האתר אינו דורש הרשמה. כשאתם שולחים את הטופס, אנחנו שומרים את מה שמילאתם: שם, טלפון, עיר, מספר הילדים, גילם, המשימה שמעניינת אתכם, תאריך המסיבה ואופן קבלת הקופסה. הטופס נשלח רק לאחר שסימנתם את האישור. אם תשלחו גם את הודעת הוואטסאפ, נראה אותה ואת מספר הטלפון שלכם."),
             ("למה אנחנו משתמשים במידע", "כדי לחזור אליכם בנוגע להזמנה. איננו מוכרים ואיננו מעבירים את הפרטים לגורמים אחרים."),
-            ("עוגיות ומעקב", "האתר אינו משתמש בעוגיות פרסום או מעקב."),
+            ("עוגיות ומעקב", "{cookies}"),
             ("איפה המידע נשמר", "האתר ומאגר הפניות מתארחים אצל Cloudflare, ששומרת גם נתונים טכניים (כמו כתובת IP) לצורכי אבטחה ותפעול. הודעה על כל פנייה חדשה נשלחת אלינו בטלגרם."),
             ("ילדים", "האתר מיועד להורים. איננו אוספים ביודעין מידע מילדים."),
             ("הזכויות שלכם", "אפשר לבקש לעיין במידע שנמצא אצלנו, לתקן אותו או למחוק אותו. פנו אלינו ונטפל בבקשה."),
@@ -56,7 +60,7 @@ LEGAL = {
             ("Кто мы", "ExitCube проводит мобильные квесты на дни рождения, мы работаем из Ашдода. По вопросам конфиденциальности пишите или звоните: {phone}."),
             ("Какие данные собираются", "Сайт не требует регистрации. Когда вы отправляете форму, мы сохраняем то, что вы в ней указали: имя, телефон, город, число детей, их возраст, интересующую миссию, дату праздника и способ получения бокса. Форма отправляется только после того, как вы отметили согласие. Если вы отправите ещё и сообщение в WhatsApp, мы увидим его текст и ваш номер."),
             ("Зачем нам эти данные", "Чтобы ответить вам по заявке и бронированию. Мы не продаём и не передаём ваши данные третьим лицам."),
-            ("Cookie и отслеживание", "Сайт не использует рекламные и отслеживающие cookie."),
+            ("Cookie и отслеживание", "{cookies}"),
             ("Где хранятся данные", "Сайт и база заявок размещены в Cloudflare, который хранит также технические данные (например, IP-адрес) для безопасности и работы сервиса. Уведомление о каждой новой заявке приходит нам в Telegram."),
             ("Дети", "Сайт предназначен для родителей. Мы сознательно не собираем данные детей."),
             ("Ваши права", "Вы можете попросить показать, исправить или удалить данные, которые есть у нас. Напишите нам, и мы это сделаем."),
@@ -66,7 +70,7 @@ LEGAL = {
             ("Who we are", "ExitCube runs mobile escape games for birthday parties, based in Ashdod, Israel. For privacy questions, call or message us: {phone}."),
             ("What is collected", "The site needs no sign-up. When you send the form, we store what you entered: name, phone, city, number of kids, their age, the mission you are interested in, the party date and how you want to get the box. The form is sent only after you tick the consent box. If you also send the WhatsApp message, we see its text and your phone number."),
             ("How we use it", "To reply to you about your request and booking. We do not sell or pass your details to anyone else."),
-            ("Cookies and tracking", "The site uses no advertising or tracking cookies."),
+            ("Cookies and tracking", "{cookies}"),
             ("Where it is kept", "The site and the list of requests are hosted by Cloudflare, which also keeps technical data (such as IP addresses) for security and operations. A notice about each new request reaches us on Telegram."),
             ("Children", "The site is meant for parents. We do not knowingly collect information from children."),
             ("Your rights", "You can ask to see, correct or delete the information we hold. Contact us and we will handle it."),
@@ -99,6 +103,15 @@ LEGAL = {
             ("Last update", "This statement was last updated on {date}."),
         ]),
     },
+}
+
+COOKIES = {
+    False: {"he": "האתר אינו משתמש בעוגיות פרסום או מעקב.",
+            "ru": "Сайт не использует рекламные и отслеживающие cookie.",
+            "en": "The site uses no advertising or tracking cookies."},
+    True: {"he": "רק אם תסכימו בחלונית העוגיות, האתר משתמש ב־Google Analytics (של Google) וב־Meta Pixel (של Meta, החברה של פייסבוק ואינסטגרם) כדי לספור ביקורים, להבין מאיפה מגיעים אלינו ולמדוד את הפרסום שלנו. השירותים האלה מקבלים נתונים טכניים על הביקור: אילו עמודים נצפו, סוג המכשיר וכתובת IP. הם לא מקבלים את מה שכתבתם בטופס. בלי הסכמה הם לא נטענים כלל. אפשר לשנות את הבחירה בכל עת בקישור ״עוגיות״ בתחתית האתר.",
+           "ru": "Только если вы согласитесь в окне о cookie, сайт использует Google Analytics (Google) и Meta Pixel (Meta, компания Facebook и Instagram), чтобы считать посещения, понимать, откуда к нам приходят, и оценивать нашу рекламу. Эти сервисы получают технические данные о визите: какие страницы открыты, тип устройства, IP-адрес. То, что вы пишете в форме, они не получают. Без согласия они вообще не загружаются. Изменить выбор можно в любой момент по ссылке «Cookie» внизу сайта.",
+           "en": "Only if you agree in the cookie notice, the site uses Google Analytics (by Google) and the Meta Pixel (by Meta, the company behind Facebook and Instagram) to count visits, see how people find us and measure our ads. These services receive technical data about the visit: pages viewed, device type and IP address. They do not receive what you type in the form. Without consent they are not loaded at all. You can change your choice at any time with the \"Cookies\" link at the bottom of the site."},
 }
 
 BACK = {"he": "→ חזרה לאתר", "ru": "← На главную", "en": "← Back to the site"}
@@ -165,6 +178,11 @@ def write(rel, text):
 def render(tpl, lang, vals):
     """Fills data-i18n slots, {{s:key}} attributes and {{placeholders}} of a page template."""
     d = T[lang]
+    gsc = SITE.get("google_site_verification", "").strip()
+    tpl = (tpl.replace("{{track}}", TRACK if TRACKING else "")
+              .replace("{{ck_link}}", '<a href="#" id="ck-link" data-i18n="ck_set"></a>' if TRACKING else "")
+              .replace("{{gsc}}", f'<meta name="google-site-verification" content="{html.escape(gsc, quote=True)}">' if gsc else ""))
+    vals = {**vals, "trk": json.dumps(TRK)}
 
     def fill(m):
         open_tag, key = m.group(1), m.group(4)
@@ -240,7 +258,7 @@ def build_trex(lang):
 def build_legal(kind, lang):
     title, sections = LEGAL[kind][lang]
     body = "\n".join(
-        f"<h2>{html.escape(h)}</h2>\n<p>{html.escape(p.format(phone=SITE['phone_display'], date=UPDATED))}</p>"
+        f"<h2>{html.escape(h)}</h2>\n<p>{html.escape(p.format(phone=SITE['phone_display'], date=UPDATED, cookies=COOKIES[TRACKING][lang]))}</p>"
         for h, p in sections)
     page = LEGAL_TPL.format(lang=lang, dir="rtl" if lang == "he" else "ltr", title=html.escape(title),
                             url=f"{BASE}{HOME[lang]}{kind}/", alternates=alternates(kind + "/"),

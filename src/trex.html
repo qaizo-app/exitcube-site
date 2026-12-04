@@ -6,6 +6,7 @@
 <title>{{title}}</title>
 <meta name="description" content="{{desc}}">
 <meta name="theme-color" content="#0a0c0b">
+{{gsc}}
 <link rel="canonical" href="{{url}}">
 {{alternates}}
 <meta property="og:type" content="website">
@@ -155,12 +156,12 @@
       <h2 data-i18n="t_book_t"></h2>
       <p data-i18n="t_book_s"></p>
       <a class="btn" href="{{book}}" data-i18n="t_cta"></a><br>
-      <a class="phone" href="tel:{{tel}}">{{phone}}</a>
+      <a class="phone" href="tel:{{tel}}" onclick="window.xcTrack&&xcTrack({ga:'contact_call',fb:'Contact'})">{{phone}}</a>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 ExitCube</span><nav class="flinks"><a href="{{home}}privacy/" data-i18n="ft_privacy"></a><a href="{{home}}accessibility/" data-i18n="ft_access"></a></nav></div></footer>
+<footer><div class="wrap"><span>© 2026 ExitCube</span><nav class="flinks"><a href="{{home}}privacy/" data-i18n="ft_privacy"></a><a href="{{home}}accessibility/" data-i18n="ft_access"></a>{{ck_link}}</nav></div></footer>
 
 <script>
 const $=s=>document.querySelector(s);
@@ -174,5 +175,6 @@ if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduc
   rvs.forEach(el=>io.observe(el));
 }else rvs.forEach(el=>el.classList.add("in"));
 </script>
+{{track}}
 </body>
 </html>

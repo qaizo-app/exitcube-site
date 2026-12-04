@@ -6,6 +6,7 @@
 <title>ExitCube — חדרי בריחה ניידים לימי הולדת</title>
 <meta name="description" content="ExitCube — חדר הבריחה שמגיע אליכם. קופסאות וקוביות משימה לימי הולדת, לגילאי 7–13, באשדוד והסביבה.">
 <meta name="theme-color" content="#0a0c0b">
+
 <link rel="canonical" href="https://exitcube.co.il/">
 <link rel="alternate" hreflang="he" href="https://exitcube.co.il/">
 <link rel="alternate" hreflang="ru" href="https://exitcube.co.il/ru/">
@@ -395,7 +396,7 @@ footer span{direction:ltr;unicode-bidi:isolate}
       </form>
       <div class="side">
         <span>או התקשרו</span>
-        <a class="phone" href="tel:+972586995577">058-699-5577</a>
+        <a class="phone" href="tel:+972586995577" onclick="window.xcTrack&&xcTrack({ga:'contact_call',fb:'Contact'})">058-699-5577</a>
         <p>אשדוד והסביבה. ערים אחרות בתיאום.</p>
       </div>
     </div>
@@ -453,6 +454,7 @@ $("#send").addEventListener("click",e=>{
   if(digits.length<9||digits.length>15){e.preventDefault();$("#f-phone").classList.add("bad");$("#f-phone").focus();status(L.err_phone,"err");return;}
   if(!dateOk()){e.preventDefault();$("#f-date").focus();status(L.err_date,"err");return;}
   if(!$("#f-ok").checked){e.preventDefault();$("#f-ok").focus();status(L.err_consent,"err");return;}
+  if(window.xcTrack)xcTrack({ga:"generate_lead",fb:"Lead",p:{mission:$("#f-msn").value,delivery:$("#f-dlv").value}});
   const body=JSON.stringify({name:$("#f-name").value,phone,city:$("#f-city").value,kids:$("#f-kids").value,age:$("#f-age").value,mission:$("#f-msn").value,date:$("#f-date").value,delivery:$("#f-dlv").value,lang:document.documentElement.lang,consent:true,website:$("#f-web").value});
   fetch("/api/lead",{method:"POST",headers:{"content-type":"application/json"},body,keepalive:true})
     .then(r=>r.ok?status(L.saved,"ok"):status(L.save_fail,"err"))
@@ -480,5 +482,6 @@ if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduc
   new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(seen&&(v.paused||v.ended))run();},{threshold:.5}).observe(v);
 })();
 </script>
+
 </body>
 </html>
