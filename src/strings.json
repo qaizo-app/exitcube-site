@@ -178,7 +178,12 @@
   "t_a3": "В телефоне есть подсказки к каждой загадке, от лёгкого намёка до прямого ответа.",
   "t_note": "Изображения — концепт-арт. Фото настоящего бокса появятся здесь, когда он будет собран.",
   "t_book_t": "Готовы спасти яйцо?",
-  "t_book_s": "Выберите дату, и мы подтвердим бронь в WhatsApp."
+  "t_book_s": "Выберите дату, и мы подтвердим бронь в WhatsApp.",
+  "ck_text": "Мы используем cookie Google Analytics и Meta, чтобы понимать, как люди находят сайт, и улучшать рекламу. Без вашего согласия они не включаются.",
+  "ck_more": "Подробнее",
+  "ck_ok": "Согласен",
+  "ck_no": "Отказаться",
+  "ck_set": "Cookie"
  },
  "he": {
   "title": "ExitCube — חדרי בריחה ניידים לימי הולדת",
@@ -359,7 +364,12 @@
   "t_a3": "בטלפון יש רמזים לכל חידה, מרמז קטן ועד התשובה המלאה.",
   "t_note": "התמונות הן הדמיות. תמונות של הקופסה האמיתית יעלו כאן כשהיא תהיה מוכנה.",
   "t_book_t": "מוכנים להציל את הביצה?",
-  "t_book_s": "בחרו תאריך, ואנחנו נאשר את ההזמנה בוואטסאפ."
+  "t_book_s": "בחרו תאריך, ואנחנו נאשר את ההזמנה בוואטסאפ.",
+  "ck_text": "אנחנו משתמשים בעוגיות של Google Analytics ושל Meta כדי להבין איך מגיעים לאתר ולשפר את הפרסום. הן לא מופעלות בלי הסכמתכם.",
+  "ck_more": "פרטים נוספים",
+  "ck_ok": "מסכים/ה",
+  "ck_no": "לא, תודה",
+  "ck_set": "עוגיות"
  },
  "en": {
   "title": "ExitCube — mobile escape games for birthdays",
@@ -540,6 +550,11 @@
   "t_a3": "The phone has hints for every puzzle, from a small nudge to the full answer.",
   "t_note": "Images are concept art. Photos of the real box will appear here once it is built.",
   "t_book_t": "Ready to save the egg?",
-  "t_book_s": "Pick a date and we will confirm the booking on WhatsApp."
+  "t_book_s": "Pick a date and we will confirm the booking on WhatsApp.",
+  "ck_text": "We use Google Analytics and Meta cookies to see how people find the site and to improve our ads. They stay off unless you agree.",
+  "ck_more": "Learn more",
+  "ck_ok": "Accept",
+  "ck_no": "Decline",
+  "ck_set": "Cookies"
  }
 }
