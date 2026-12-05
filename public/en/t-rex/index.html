@@ -357,7 +357,7 @@ footer span{direction:ltr;unicode-bidi:isolate}
   </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 ExitCube</span><nav class="flinks"><a href="/en/privacy/">Privacy</a><a href="/en/accessibility/">Accessibility</a></nav></div></footer>
+<footer><div class="wrap"><span>© 2026 ExitCube</span><nav class="flinks"><a href="/en/privacy/">Privacy</a><a href="/en/accessibility/">Accessibility</a><a href="#" id="ck-link">Cookies</a></nav></div></footer>
 
 <script>
 const $=s=>document.querySelector(s);
@@ -370,6 +370,42 @@ if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduc
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{rootMargin:"0px 0px -8% 0px"});
   rvs.forEach(el=>io.observe(el));
 }else rvs.forEach(el=>el.classList.add("in"));
+</script>
+<!-- Analytics and ad pixel: loaded only after the visitor agrees. Built in only when an ID is set in site.json. -->
+<style>
+.ck{position:fixed;inset-inline:12px;bottom:12px;z-index:80;max-width:720px;margin-inline:auto;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.ck[hidden]{display:none}
+.ck p{flex:1 1 300px;font-size:16px;color:#c9d0cb}
+.ck p a{color:var(--ink)}
+.ck div{display:flex;gap:10px}
+</style>
+<div class="ck" id="ck" role="dialog" aria-label="Cookies" hidden>
+  <p>We use Google Analytics and Meta cookies to see how people find the site and to improve our ads. They stay off unless you agree. <a href="/en/privacy/">Learn more</a></p>
+  <div><button class="btn sm" type="button" id="ck-ok">Accept</button><button class="btn sm ghost" type="button" id="ck-no">Decline</button></div>
+</div>
+<script>
+(function(){
+  var C={"ga": "G-8C1M0VG92W", "px": ""},K="xc_consent",on=false,box=document.getElementById("ck");
+  function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+  function put(v){try{localStorage.setItem(K,v)}catch(e){}}
+  function load(){
+    if(on)return;on=true;
+    if(C.ga){
+      var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(C.ga);document.head.appendChild(s);
+      window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",C.ga);
+    }
+    if(C.px){
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+      fbq("init",C.px);fbq("track","PageView");
+    }
+  }
+  // Pages call xcTrack({ga:"generate_lead",fb:"Lead",p:{...}}); nothing is sent without consent.
+  window.xcTrack=function(ev){if(!on)return;try{if(window.gtag&&ev.ga)gtag("event",ev.ga,ev.p||{});if(window.fbq&&ev.fb)fbq("track",ev.fb,ev.p||{});}catch(e){}};
+  document.getElementById("ck-ok").onclick=function(){put("yes");box.hidden=true;load()};
+  document.getElementById("ck-no").onclick=function(){put("no");box.hidden=true;if(on)location.reload()};
+  var link=document.getElementById("ck-link");if(link)link.onclick=function(e){e.preventDefault();box.hidden=false};
+  var v=get();if(v==="yes")load();else if(v!=="no")box.hidden=false;
+})();
 </script>
 
 </body>
